@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Администрирование – Учет сроков годности{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Администрирование</h1><p class="muted">Общие сведения о системе</p></div></div>
+<div class="stats">
+    <div class="panel stat"><span>Пользователей всего</span><strong>{{ counts.users }}</strong></div>
+    <div class="panel stat"><span>Администраторов</span><strong>{{ counts.admins }}</strong></div>
+    <div class="panel stat"><span>Карточек товаров</span><strong>{{ counts.products }}</strong><small>Включая закрытые карточки</small></div>
+    <div class="panel stat"><span>Личных категорий всего</span><strong>{{ counts.categories }}</strong></div>
+</div>
+<section class="panel"><div class="section-head"><h2>Пользователи</h2><a class="button secondary" href="{{ url_for('user_list') }}">Открыть список</a></div><p class="muted">Просмотр учетных записей, изменение ролей и удаление пользователей.</p></section>
+{% endblock %}

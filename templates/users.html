@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-head"><div><a class="back" href="{{ url_for('admin_panel') }}">← Администрирование</a><h1>Пользователи</h1><p class="muted">Учетные записи и права доступа</p></div></div>
+<section class="panel"><div class="table-scroll"><table>
+<thead><tr><th>Имя</th><th>Почта</th><th>Дата регистрации</th><th>Роль</th><th></th></tr></thead>
+<tbody>{% for u in items %}<tr><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.registered|shortdate if u.registered else '–' }}</td>
+{% if u.id == g.user.id %}<td>{{ u.role|capitalize }}</td><td>Вы</td>{% else %}
+<td><form method="post" id="user-{{ u.id }}"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ u.id }}"><select name="role" aria-label="Роль"><option value="пользователь" {% if u.role|lower in ['пользователь','user'] %}selected{% endif %}>Пользователь</option><option value="администратор" {% if u.role|lower in ['администратор','admin'] %}selected{% endif %}>Администратор</option></select></form></td><td><div class="actions"><button class="secondary" form="user-{{ u.id }}">Сохранить</button><a class="delete" href="{{ url_for('delete_user', id=u.id) }}">Удалить</a></div></td>{% endif %}</tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

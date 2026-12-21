@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Учет сроков годности{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+<a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">СГ</span><span>Учет сроков годности</span></a>
+{% if g.user %}<div class="account"><span>{{ g.user.name }}</span><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="plain">Выйти</button></form></div>{% endif %}
+</div></header>
+<div class="layout {% if not g.user %}guest{% endif %}">
+{% if g.user %}<aside><nav aria-label="Разделы">
+{% for endpoint, label in [('index','Главная'), ('product_list','Товары'), ('location_list','Места хранения'), ('category_list','Мои категории'), ('history','Журнал операций'), ('statistics','Статистика')] %}
+<a class="{% if request.endpoint == endpoint or (endpoint == 'product_list' and request.endpoint in ['edit_product','writeoff','delete_product']) or (endpoint == 'category_list' and request.endpoint == 'delete_category') %}active{% endif %}" href="{{ url_for(endpoint) }}">{{ label }}</a>
+{% endfor %}
+{% if is_admin %}<a class="{% if request.endpoint in ['admin_panel','user_list','delete_user'] %}active{% endif %}" href="{{ url_for('admin_panel') }}">Администрирование</a>{% endif %}</nav><div class="aside-note">{{ today|shortdate }}</div></aside>{% endif %}
+<main>
+{% for kind, message in get_flashed_messages(with_categories=true) %}<div class="message {{ kind }}" role="status">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+</main></div>
+</body></html>

@@ -1,0 +1,6 @@
+{% macro product_table(items) %}
+<div class="table-scroll"><table><thead><tr><th>Товар</th><th>Категория / место</th><th>Остаток</th><th>Годен до</th><th>Статус</th><th>Действия</th></tr></thead><tbody>
+{% for p in items %}<tr><td class="name">{{ p.name }}</td><td>{{ p.category }}<small>{{ p.location }}</small></td><td>{{ p.quantity|qty }} {% if p.unit %}{{ p.unit }}{% else %}<small>Ед. не указана</small>{% endif %}</td><td class="nowrap">{{ p.expiry|shortdate }}{% if p.quantity > 0 %}<small>{% if p.days < 0 %}Просрочено на {{ -p.days }} дн.{% elif p.days == 0 %}Сегодня{% else %}Осталось {{ p.days }} дн.{% endif %}</small>{% endif %}</td><td><span class="status {% if p.status == 'просрочен' %}red{% elif p.status == 'скоро истекает' %}amber{% elif p.status == 'активен' %}green{% else %}gray{% endif %}">{{ p.status|capitalize }}</span></td><td>{% if p.quantity > 0 %}<div class="actions"><a href="{{ url_for('edit_product', id=p.id) }}">Изменить</a><a href="{{ url_for('writeoff', id=p.id) }}">Использовать / списать</a><a class="delete" href="{{ url_for('delete_product', id=p.id) }}">Удалить</a></div>{% else %}<span class="muted">–</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">Нет товаров для отображения.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endmacro %}

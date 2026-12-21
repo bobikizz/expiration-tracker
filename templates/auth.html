@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Регистрация' if register else 'Вход' }} – Учет сроков годности{% endblock %}
+{% block content %}
+<section class="panel auth">
+<h1>{{ 'Регистрация' if register else 'Вход в систему' }}</h1>
+<p class="muted">{{ 'Создайте учетную запись.' if register else 'Введите имя пользователя или почту и пароль.' }}</p>
+<form method="post" class="fields">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+{% if register %}<label>Имя<input name="name" required maxlength="100" value="{{ request.form.get('name','') }}" autocomplete="name"></label>{% endif %}
+{% if register %}<label>Электронная почта<input type="email" name="email" required maxlength="150" value="{{ request.form.get('email','') }}" autocomplete="email"></label>{% else %}<label>Имя пользователя или почта<input name="login" required maxlength="150" value="{{ request.form.get('login','') }}" autocomplete="username"></label>{% endif %}
+<label>Пароль<input type="password" name="password" required {% if register %}minlength="8"{% endif %} maxlength="128" autocomplete="{{ 'new-password' if register else 'current-password' }}"></label>
+{% if register %}<small>Не менее 8 символов.</small>{% endif %}
+<button class="primary">{{ 'Зарегистрироваться' if register else 'Войти' }}</button>
+</form>
+<p class="auth-link">{% if register %}Уже есть аккаунт? <a href="{{ url_for('login') }}">Войти</a>{% else %}Нет аккаунта? <a href="{{ url_for('register') }}">Зарегистрироваться</a>{% endif %}</p>
+</section>
+{% endblock %}

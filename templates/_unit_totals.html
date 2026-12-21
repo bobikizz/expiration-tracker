@@ -1,0 +1,4 @@
+<div class="table-scroll"><table><thead><tr><th>Единица измерения</th><th>Использовано</th><th>Списано</th><th>Операций</th></tr></thead><tbody>
+{% for row in unit_totals %}<tr><td>{{ row.unit }}</td><td>{{ '–' if row.unit == 'не указана' else row.used|qty }}</td><td>{{ '–' if row.unit == 'не указана' else row.written|qty }}</td><td>{{ row.count }}</td></tr>
+{% else %}<tr><td colspan="4" class="empty">Операций пока нет.</td></tr>{% endfor %}
+</tbody></table></div><small>Количество по старым операциям без единицы не суммируется.</small>
