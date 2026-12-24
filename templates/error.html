@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel narrow"><h1>Ошибка {{ error.code }}</h1><p>{% if error.code == 404 %}Страница или запись не найдена.{% elif error.code == 403 %}У вас нет доступа к этой операции.{% else %}{{ error.description }}{% endif %}</p><a class="button secondary" href="{{ url_for('index') }}">На главную</a></section>{% endblock %}
