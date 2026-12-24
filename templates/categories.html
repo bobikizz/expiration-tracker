@@ -1,9 +1,0 @@
-{% extends 'base.html' %}
-{% block content %}
-<div class="page-head"><div><h1>Мои категории</h1><p class="muted">Категории и сроки предупреждения действуют только для ваших товаров.</p></div></div>
-<section class="panel"><h2>Новая категория</h2>
-<form method="post" class="inline-form"><input type="hidden" name="csrf" value="{{ csrf }}"><label>Название категории<input name="name" maxlength="100" required></label><label>Дней до предупреждения<input type="number" name="warning" value="3" min="0" max="365" required></label><button class="primary">Добавить</button></form></section>
-<section class="panel"><h2>Список категорий</h2><div class="table-scroll"><table><thead><tr><th>Название категории</th><th>Дней до предупреждения</th><th>Действия</th></tr></thead><tbody>
-{% for c in items %}<tr><td><form id="cat-{{ c.id }}" method="post"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ c.id }}"><input name="name" aria-label="Название категории" value="{{ c.name }}" maxlength="100" required></form></td><td><input form="cat-{{ c.id }}" type="number" name="warning" aria-label="Дней до предупреждения" value="{{ c.warning }}" min="0" max="365" required></td><td><div class="actions"><button form="cat-{{ c.id }}" class="secondary">Сохранить</button><a class="button danger" href="{{ url_for('delete_category', id=c.id) }}">Удалить</a></div></td></tr>
-{% else %}<tr><td colspan="3" class="empty">Категорий пока нет. Добавьте первую категорию.</td></tr>{% endfor %}</tbody></table></div></section>
-{% endblock %}
