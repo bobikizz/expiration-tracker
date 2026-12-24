@@ -6,14 +6,14 @@
 
 Администратор может просматривать учетные записи пользователей, менять их роли и удалять пользователей. Также ему доступна общая статистика системы – количество пользователей, администраторов, карточек товаров и категорий.
 
-## Запуск
+ Запуск
 
 Для работы нужны Windows, Python и драйвер Microsoft Access ODBC той же разрядности, что и Python.
 
 В папке проекта выполните:
+pip install flask pyodbc
 
-    pip install flask pyodbc
-    python app.py
+python app.py
 
 Откройте http://127.0.0.1:2300 и зарегистрируйтесь. Файл ExpirationTracker.accdb должен находиться рядом с app.py.
 
@@ -21,8 +21,18 @@
 
 Для назначения администратора выполните команду, указав почту зарегистрированного пользователя:
 
-    python -m flask --app app make-admin user@example.com
+ python -m flask --app app make-admin user@example.com
 
-## Файлы проекта
+ где user@example.com – электронная почта пользователя
 
-app.py – логика приложения, templates – HTML-страницы, static – стили, ExpirationTracker.accdb – база данных, ER-diagram.drawio – схема базы.
+ Файлы проекта
+
+  app.py – логика приложения
+  
+  templates – HTML-страницы
+  
+ static – стили
+ 
+ ExpirationTracker.accdb – база данных
+ 
+ ER-diagram.drawio – схема базы.
